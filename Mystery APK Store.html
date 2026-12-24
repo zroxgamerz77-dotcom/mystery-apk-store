@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystery APK Store — Verified Android Marketplace</title>
+  <meta name="description" content="Discover, explore, and download verified Android APKs securely from Mystery APK Store." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --secondary: #0ea5e9;
+      --pink: #ec4899;
+      --mint: #10b981;
+      --peach: #f97316;
+      --bg-color: #ffffff;
+      --bg-gradient-1: #e9d5ff;
+      --bg-gradient-2: #bae6fd;
+      --bg-gradient-3: #fbcfe8;
+      --bg-gradient-4: #bbf7d0;
+      --bg-gradient-5: #fed7aa;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-color: #1e1b4b;
+      --text-muted: #475569;
+      --border-color: rgba(124, 58, 237, 0.18);
+      --navbar-bg: rgba(255, 255, 255, 0.88);
+      --footer-bg: #1e1b4b;
+      --footer-text: #e2e8f0;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 18px rgba(124, 58, 237, 0.12);
+      --shadow-md: 0 14px 34px rgba(124, 58, 237, 0.18);
+      --shadow-lg: 0 24px 56px rgba(124, 58, 237, 0.25);
+      --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    @keyframes bgAuraShift {
+      0%, 100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%; }
+      50% { background-position: 15% 10%, 85% 15%, 75% 85%, 25% 75%, 50% 50%; }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes iconPop {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes shimmerGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(124, 58, 237, 0.28); }
+      50% { box-shadow: 0 10px 28px rgba(14, 165, 233, 0.36); }
+    }
+
+    .svg-ico { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
+    .svg-ico svg { width: 1em; height: 1em; display: block; }
+    .hero-badge .svg-ico { animation: floatSoft 2.6s ease-in-out infinite; }
+    .cat-card:hover .cat-icon { animation: iconPop 0.42s ease; }
+    .btn-primary { animation: shimmerGlow 3.5s ease-in-out infinite; }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--text-color);
+      background:
+        radial-gradient(circle at 10% 12%, var(--bg-gradient-1) 0%, transparent 48%),
+        radial-gradient(circle at 90% 12%, var(--bg-gradient-2) 0%, transparent 48%),
+        radial-gradient(circle at 86% 86%, var(--bg-gradient-3) 0%, transparent 48%),
+        radial-gradient(circle at 14% 84%, var(--bg-gradient-4) 0%, transparent 48%),
+        radial-gradient(circle at 50% 48%, var(--bg-gradient-5) 0%, transparent 55%),
+        var(--bg-color);
+      background-attachment: fixed;
+      animation: bgAuraShift 14s ease-in-out infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      padding-bottom: 78px;
+    }
+
+    @media (min-width: 900px) { body { padding-bottom: 0; } }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--navbar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-color); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; min-width: 0; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--secondary), var(--pink)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3); overflow: hidden; transition: transform 0.25s ease; flex-shrink: 0; }
+    .brand:hover .brand-logo { transform: scale(1.06) rotate(-2deg); }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text h1 { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text span { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-links { display: none; align-items: center; gap: 6px; }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
+    .nav-link { padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); cursor: pointer; border: none; background: transparent; transition: all 0.2s ease; }
+    .nav-link:hover, .nav-link.active { background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(14, 165, 233, 0.12)); color: var(--primary); transform: translateY(-1px); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.2s ease; white-space: nowrap; }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #9333ea, var(--secondary)); color: #fff; }
+    .btn-primary:hover { box-shadow: 0 14px 28px rgba(124, 58, 237, 0.38); transform: translateY(-2px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.92); color: var(--text-color); border: 1.5px solid var(--border-color); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: 10px; }
+
+    .btn-google {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      color: var(--text-color);
+      border: 1.5px solid rgba(124, 58, 237, 0.24);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .btn-google:hover {
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .btn-gear {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #f3e8ff);
+      color: var(--primary);
+      border: 1.5px solid rgba(124, 58, 237, 0.32);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.16);
+      flex-shrink: 0;
+    }
+    .btn-gear:hover {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(14, 165, 233, 0.14));
+      transform: translateY(-1px) rotate(35deg);
+    }
+    .btn-gear .svg-ico svg { width: 20px; height: 20px; }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-color);
+      max-width: 170px;
+    }
+    .user-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 18px 40px; }
+    .page-view { display: none; animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .page-view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { position: relative; border-radius: var(--radius-lg); padding: 34px 24px; background: linear-gradient(125deg, rgba(124, 58, 237, 0.16) 0%, rgba(14, 165, 233, 0.16) 36%, rgba(236, 72, 153, 0.16) 70%, rgba(16, 185, 129, 0.15) 100%); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 28px; }
+    @media (min-width: 768px) { .hero { padding: 48px 42px; } }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(135deg, #ffffff, #f3e8ff); color: var(--primary); font-weight: 700; font-size: 0.78rem; box-shadow: var(--shadow-sm); margin-bottom: 14px; border: 1px solid rgba(124, 58, 237, 0.16); }
+    .hero h2 { font-size: clamp(1.75rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 12px; max-width: 760px; }
+    .hero p { color: var(--text-muted); font-size: 1rem; max-width: 640px; margin-bottom: 22px; }
+
+    .search-box { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.96); border: 2px solid rgba(124, 58, 237, 0.22); border-radius: 18px; padding: 8px 10px 8px 16px; max-width: 640px; box-shadow: var(--shadow-sm); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14); }
+    .search-box input { flex: 1; border: none; background: transparent; font-size: 0.96rem; color: var(--text-color); outline: none; min-width: 0; }
+    .clear-btn { background: #f1f5f9; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--text-muted); font-weight: 700; display: none; }
+    .clear-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
+
+    .section-block { margin-bottom: 34px; }
+    .section-block.hidden-section { display: none; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .section-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+
+    .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .categories-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .categories-grid { grid-template-columns: repeat(7, 1fr); } }
+    .cat-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 12px; text-align: center; cursor: pointer; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease; box-shadow: var(--shadow-sm); }
+    .cat-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .cat-icon { width: 50px; height: 50px; border-radius: 15px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: #fff; box-shadow: 0 8px 18px rgba(124, 58, 237, 0.22); overflow: hidden; }
+    .cat-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-name { font-weight: 700; font-size: 0.88rem; line-height: 1.25; }
+
+    .apps-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .apps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .apps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .app-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: var(--shadow-sm); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease; }
+    .app-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(124, 58, 237, 0.42); }
+    .app-card-top { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; }
+    .app-icon { width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0; background: linear-gradient(135deg, #ede9fe, #e0f2fe, #fce7f3); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; overflow: hidden; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08); }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .app-title { font-size: 1.06rem; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+    .app-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .pill { padding: 3px 9px; border-radius: 999px; background: #f3e8ff; color: var(--primary); }
+    .pill.rating { background: #fef3c7; color: #b45309; }
+    .app-desc { font-size: 0.88rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .app-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed rgba(148, 163, 184, 0.35); }
+    .app-size-ver { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #ffffff; border-radius: var(--radius-lg); max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); position: relative; animation: fadeUp 0.24s ease; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 1.1rem; font-weight: 700; cursor: pointer; color: var(--text-color); }
+    .screenshots-row { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; }
+    .screenshots-row img { height: 180px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-color); }
+
+    .admin-shell { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 960px) { .admin-shell { grid-template-columns: 240px 1fr; } }
+    .admin-sidebar { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 6px; height: fit-content; }
+    .admin-tab { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; border: none; background: transparent; font-weight: 700; font-size: 0.88rem; color: var(--text-muted); cursor: pointer; text-align: left; transition: all 0.18s ease; }
+    .admin-tab:hover, .admin-tab.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+    .admin-panel { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .form-grid.two-col { grid-template-columns: repeat(2, 1fr); } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-color); }
+    .form-control { padding: 10px 13px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 0.9rem; background: #fff; color: var(--text-color); }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { font-weight: 800; color: var(--text-muted); background: #f8fafc; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 120; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; padding: 8px 6px; }
+    @media (min-width: 900px) { .bottom-nav { display: none; } }
+    .bottom-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; border: none; background: transparent; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; padding: 4px 10px; border-radius: 10px; }
+    .bottom-btn.active { color: var(--primary); background: rgba(124, 58, 237, 0.1); }
+
+    footer { background: var(--footer-bg); color: var(--footer-text); padding: 36px 18px; margin-top: 48px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; }
+    .footer-links button { background: none; border: none; color: inherit; cursor: pointer; font-weight: 600; }
+    .footer-links button:hover { text-decoration: underline; }
+
+    .toast-container { position: fixed; top: 76px; right: 18px; z-index: 300; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { padding: 12px 16px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 0.86rem; box-shadow: var(--shadow-md); animation: fadeUp 0.25s ease; }
+    .toast.success { background: #059669; }
+    .toast.error { background: #dc2626; }
+    .toast.info { background: var(--primary); }
+    .info-card { background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
+    .info-card h2 { margin-bottom: 12px; font-size: 1.5rem; }
+    .info-card p { color: var(--text-muted); margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-logo" id="navBrandLogo">M</div>
+        <div class="brand-text">
+          <h1 id="navSiteName">Mystery APK Store</h1>
+          <span id="navTagline">Verified Android Marketplace</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-link active" data-route="home" onclick="navigate('home')">Home</button>
+        <button class="nav-link" data-route="all-apps" onclick="navigate('all-apps')">All Apps</button>
+        <button class="nav-link" data-route="categories" onclick="navigate('categories')">Categories</button>
+        <button class="nav-link" data-route="about" onclick="navigate('about')">About</button>
+        <button class="nav-link" data-route="contact" onclick="navigate('contact')">Contact</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-google btn-sm" id="googleSignInBtn" onclick="handleGoogleSignIn()">
+          <span class="svg-ico" data-ico="google"></span>
+          <span>Google Sign In</span>
+        </button>
+        <div class="user-chip" id="publicUserChip">
+          <span class="svg-ico" data-ico="user"></span>
+          <span id="publicUserEmail">Public User</span>
+          <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:0.72rem" onclick="handleLogout()">Sign Out</button>
+        </div>
+        <button class="btn btn-gear" onclick="navigate('admin-login')" id="signInNavBtn" title="Settings &amp; Admin Login" aria-label="Settings &amp; Admin Login">
+          <span class="svg-ico" data-ico="settings"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view active">
+      <div class="hero">
+        <div class="hero-badge"><span class="svg-ico" data-ico="sparkle"></span> Mystery APK Store • Fast &amp; Verified</div>
+        <h2 id="heroTitle">Discover Premium Android Apps</h2>
+        <p id="heroSubtitle">Explore curated Android APKs across gaming, tools, productivity, education, and more with direct download links.</p>
+
+        <div class="search-box">
+          <span class="svg-ico" data-ico="search" style="color:var(--primary);font-size:1.1rem"></span>
+          <input type="search" id="homeSearchInput" placeholder="Search apps by name, category, developer, or keyword..." oninput="handleLiveSearch(this.value)" />
+          <button class="clear-btn" id="clearSearchBtn" onclick="clearSearch()" title="Clear search">✕</button>
+          <button class="btn btn-primary btn-sm" onclick="goToSearchWithQuery()">Search</button>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div id="sec-categories" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="grid"></span> App Categories</h3>
+          <button class="btn btn-outline btn-sm" onclick="navigate('categories')">View All</button>
+        </div>
+        <div id="homeCategoriesGrid" class="categories-grid"></div>
+      </div>
+
+      <!-- Featured Apps -->
+      <div id="sec-featured" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="star"></span> Featured Applications</h3>
+          <button class="btn btn-outline btn-sm" onclick="navigate('all-apps')">All Apps</button>
+        </div>
+        <div id="featuredAppsGrid" class="apps-grid"></div>
+      </div>
+
+      <!-- Popular Apps -->
+      <div id="sec-popular" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="fire"></span> Popular Applications</h3>
+        </div>
+        <div id="popularAppsGrid" class="apps-grid"></div>
+      </div>
+
+      <!-- Trending Apps -->
+      <div id="sec-trending" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="trending"></span> Trending Applications</h3>
+        </div>
+        <div id="trendingAppsGrid" class="apps-grid"></div>
+      </div>
+
+      <!-- Recently Uploaded Apps -->
+      <div id="sec-recent" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="clock"></span> Recently Uploaded</h3>
+        </div>
+        <div id="recentAppsGrid" class="apps-grid"></div>
+      </div>
+
+      <!-- Recommended Apps -->
+      <div id="sec-recommended" class="section-block">
+        <div class="section-header">
+          <h3 class="section-title"><span class="svg-ico" data-ico="thumb"></span> Recommended for You</h3>
+        </div>
+        <div id="recommendedAppsGrid" class="apps-grid"></div>
+      </div>
+    </section>
+
+    <!-- ALL APPS VIEW -->
+    <section id="view-all-apps" class="page-view">
+      <div class="section-header">
+        <h2 class="section-title"><span class="svg-ico" data-ico="package"></span> All Applications</h2>
+        <select id="allAppsCategoryFilter" class="form-control" style="max-width:220px" onchange="renderAllApps()">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div id="allAppsGrid" class="apps-grid"></div>
+    </section>
+
+    <!-- CATEGORIES VIEW -->
+    <section id="view-categories" class="page-view">
+      <div class="section-header">
+        <h2 class="section-title"><span class="svg-ico" data-ico="grid"></span> Browse by Category</h2>
+      </div>
+      <div id="allCategoriesGrid" class="categories-grid" style="margin-bottom:24px"></div>
+      <div id="categoryAppsContainer"></div>
+    </section>
+
+    <!-- SEARCH VIEW -->
+    <section id="view-search" class="page-view">
+      <h2 class="section-title" style="margin-bottom:14px"><span class="svg-ico" data-ico="search"></span> Search Applications</h2>
+      <div class="search-box" style="margin-bottom:16px;max-width:100%">
+        <span class="svg-ico" data-ico="search" style="color:var(--primary);font-size:1.1rem"></span>
+        <input type="search" id="searchPageInput" placeholder="Search by app name, developer, category, or keyword..." oninput="runAdvancedSearch()" />
+        <select id="searchCategorySelect" class="form-control" style="max-width:170px;border:none" onchange="runAdvancedSearch()">
+          <option value="">All Categories</option>
+        </select>
+        <select id="searchSortSelect" class="form-control" style="max-width:150px;border:none" onchange="runAdvancedSearch()">
+          <option value="newest">Newest</option>
+          <option value="downloads">Most Downloaded</option>
+          <option value="rating">Highest Rated</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+      <div id="searchResultsGrid" class="apps-grid"></div>
+    </section>
+
+    <!-- INFO PAGES -->
+    <section id="view-about" class="page-view">
+      <div class="info-card">
+        <h2>About Mystery APK Store</h2>
+        <p>Mystery APK Store is a modern, lightweight Android application marketplace designed for fast browsing, clear app metadata, and direct verified download links.</p>
+        <p>Every listing is managed through our central administration system with role-based security and cloud storage.</p>
+      </div>
+    </section>
+
+    <section id="view-contact" class="page-view">
+      <div class="info-card">
+        <h2>Contact Us</h2>
+        <p>Have questions, app requests, or feedback? Reach out to our team at <strong id="contactEmailDisplay">support@mysteryapkstore.example</strong>.</p>
+      </div>
+    </section>
+
+    <section id="view-privacy" class="page-view">
+      <div class="info-card">
+        <h2>Privacy Policy</h2>
+        <p>We respect your privacy. Browsing applications and opening download links does not require unnecessary personal data. When authenticated, accounts are protected by Row Level Security.</p>
+      </div>
+    </section>
+
+    <section id="view-terms" class="page-view">
+      <div class="info-card">
+        <h2>Terms &amp; Conditions</h2>
+        <p>Applications available on Mystery APK Store are provided for informational and personal use. Always verify compatibility and permissions before installing APK packages on your Android device.</p>
+      </div>
+    </section>
+
+    <!-- ADMIN LOGIN VIEW -->
+    <section id="view-admin-login" class="page-view">
+      <div class="info-card" style="max-width:460px;margin:20px auto">
+        <h2 style="margin-bottom:8px"><span class="svg-ico" data-ico="lock"></span> Admin &amp; Owner Login</h2>
+        <p style="font-size:0.9rem">Sign in with your authorized OWNER or ADMIN account.</p>
+
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="form-grid" style="margin-top:14px">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" required placeholder="owner@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Sign In to Dashboard</button>
+        </form>
+
+        <div id="demoModeNotice" style="margin-top:18px;padding-top:16px;border-top:1px dashed #cbd5e1">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px">
+            <strong>Preview / Local Testing Mode:</strong> If you haven't logged into Supabase yet, you can open the interactive Admin Dashboard in preview mode to test UI &amp; local changes.
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="enterPreviewAdmin()">Open Admin Dashboard (Preview Mode)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <section id="view-admin-dashboard" class="page-view">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="svg-ico" data-ico="sliders"></span> Mystery APK Store — Admin Dashboard</h2>
+          <span id="adminRoleBadge" style="font-size:0.8rem;font-weight:700;color:var(--primary)">Role: Loading...</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="navigate('home')">View Live Store</button>
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <button class="admin-tab active" data-tab="tab-apps" onclick="switchAdminTab('tab-apps')"><span class="svg-ico" data-ico="package"></span> Apps &amp; APKs</button>
+          <button class="admin-tab" data-tab="tab-categories" onclick="switchAdminTab('tab-categories')"><span class="svg-ico" data-ico="grid"></span> Categories</button>
+          <button class="admin-tab" data-tab="tab-sections" onclick="switchAdminTab('tab-sections')"><span class="svg-ico" data-ico="layout"></span> Homepage Sections</button>
+          <button class="admin-tab" data-tab="tab-website" onclick="switchAdminTab('tab-website')"><span class="svg-ico" data-ico="globe"></span> Website Settings</button>
+          <button class="admin-tab" data-tab="tab-colors" onclick="switchAdminTab('tab-colors')"><span class="svg-ico" data-ico="palette"></span> Colour Customizer</button>
+          <button class="admin-tab" data-tab="tab-users" onclick="switchAdminTab('tab-users')"><span class="svg-ico" data-ico="users"></span> Users &amp; Logs</button>
+          <button class="admin-tab" data-tab="tab-supabase" onclick="switchAdminTab('tab-supabase')"><span class="svg-ico" data-ico="cloud"></span> Supabase Setup</button>
+        </aside>
+
+        <div class="admin-panel">
+          <!-- TAB 1: APPS & APK MANAGER -->
+          <div id="tab-apps" class="admin-tab-content">
+            <h3 style="margin-bottom:14px">Add / Edit Application</h3>
+            <form id="appForm" onsubmit="saveApp(event)" class="form-grid two-col">
+              <input type="hidden" id="appEditId" />
+              <div class="form-group">
+                <label>Application Name *</label>
+                <input type="text" id="appName" class="form-control" required placeholder="e.g. Shadow Runner Pro" />
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="appCategory" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label>Version *</label>
+                <input type="text" id="appVersion" class="form-control" required placeholder="e.g. 2.4.1" />
+              </div>
+              <div class="form-group">
+                <label>App Size *</label>
+                <input type="text" id="appSize" class="form-control" required placeholder="e.g. 84 MB" />
+              </div>
+              <div class="form-group">
+                <label>Developer</label>
+                <input type="text" id="appDeveloper" class="form-control" placeholder="e.g. Mystery Studios" />
+              </div>
+              <div class="form-group">
+                <label>Rating (0.0 - 5.0)</label>
+                <input type="number" step="0.1" min="0" max="5" id="appRating" class="form-control" value="4.8" />
+              </div>
+              <div class="form-group">
+                <label>App Icon URL (or upload file below)</label>
+                <input type="url" id="appIconUrl" class="form-control" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>Upload App Icon (Supabase Storage: app-icons)</label>
+                <input type="file" id="appIconFile" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="uploadFileToBucket(this, 'app-icons', 'appIconUrl')" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Download URL (Direct APK, Google Drive, External Page, or Uploaded APK URL) *</label>
+                <input type="url" id="appDownloadUrl" class="form-control" required placeholder="https://..." />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Upload APK File (Supabase Storage: apk-files)</label>
+                <input type="file" id="appApkFile" class="form-control" accept=".apk,application/vnd.android.package-archive" onchange="uploadFileToBucket(this, 'apk-files', 'appDownloadUrl')" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Short Description *</label>
+                <input type="text" id="appShortDesc" class="form-control" required placeholder="Brief 1-2 line summary shown on card" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Full Description</label>
+                <textarea id="appFullDesc" rows="3" class="form-control" placeholder="Detailed features, changelog, and notes..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Keywords (comma separated)</label>
+                <input type="text" id="appKeywords" class="form-control" placeholder="racing, offline, hd, action" />
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="appStatus" class="form-control">
+                  <option value="published">Published</option>
+                  <option value="draft">Draft (Hidden)</option>
+                </select>
+              </div>
+              <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;padding:6px 0">
+                <label><input type="checkbox" id="appFeatured" /> Featured</label>
+                <label><input type="checkbox" id="appPopular" /> Popular</label>
+                <label><input type="checkbox" id="appTrending" /> Trending</label>
+                <label><input type="checkbox" id="appRecommended" /> Recommended</label>
+              </div>
+              <div style="grid-column:1/-1;display:flex;gap:10px">
+                <button type="submit" class="btn btn-primary">Save Application</button>
+                <button type="button" class="btn btn-outline" onclick="resetAppForm()">Cancel / Clear</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>App</th>
+                    <th>Category</th>
+                    <th>Version</th>
+                    <th>Downloads</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAppsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: CATEGORY MANAGER -->
+          <div id="tab-categories" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:14px">Manage Categories (Emoji or Own Photo)</h3>
+            <form id="categoryForm" onsubmit="saveCategory(event)" class="form-grid two-col">
+              <input type="hidden" id="catEditId" />
+              <div class="form-group">
+                <label>Category Name *</label>
+                <input type="text" id="catName" class="form-control" required placeholder="e.g. Gaming Apps" />
+              </div>
+              <div class="form-group">
+                <label>Fallback Icon / Emoji (used if no photo is set)</label>
+                <input type="text" id="catIcon" class="form-control" value="📦" />
+              </div>
+              <div class="form-group">
+                <label>Own Photo URL (replaces emoji when set)</label>
+                <input type="url" id="catImageUrl" class="form-control" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>Upload Own Category Photo</label>
+                <input type="file" id="catImageFile" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="uploadFileToBucket(this, 'app-icons', 'catImageUrl')" />
+              </div>
+              <div class="form-group">
+                <label>Badge Colour</label>
+                <input type="color" id="catColor" class="form-control" value="#7c3aed" style="height:42px" />
+              </div>
+              <div class="form-group">
+                <label>Sort Order</label>
+                <input type="number" id="catOrder" class="form-control" value="1" />
+              </div>
+              <div style="grid-column:1/-1;display:flex;gap:10px">
+                <button type="submit" class="btn btn-primary">Save Category</button>
+                <button type="button" class="btn btn-outline" onclick="resetCategoryForm()">Cancel</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Category</th>
+                    <th>Colour</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCategoriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: HOMEPAGE SECTIONS -->
+          <div id="tab-sections" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:14px">Homepage Sections Control</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px">Enable, disable, rename, or reorder sections on the homepage without touching code.</p>
+            <div id="adminSectionsList"></div>
+            <button class="btn btn-primary" style="margin-top:14px" onclick="saveHomepageSections()">Save Section Layout</button>
+          </div>
+
+          <!-- TAB 4: WEBSITE SETTINGS -->
+          <div id="tab-website" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:14px">Website Identity &amp; Content</h3>
+            <form id="websiteSettingsForm" onsubmit="saveWebsiteSettings(event)" class="form-grid two-col">
+              <div class="form-group">
+                <label>Website Name</label>
+                <input type="text" id="setSiteName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="setTagline" class="form-control" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Hero Title</label>
+                <input type="text" id="setHeroTitle" class="form-control" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Hero Subtitle</label>
+                <textarea id="setHeroSubtitle" rows="2" class="form-control"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Logo Image URL</label>
+                <input type="url" id="setLogoUrl" class="form-control" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" id="setContactEmail" class="form-control" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Footer Text</label>
+                <input type="text" id="setFooterText" class="form-control" />
+              </div>
+              <div style="grid-column:1/-1">
+                <button type="submit" class="btn btn-primary">Save Website Settings</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 5: COLOUR CUSTOMIZER -->
+          <div id="tab-colors" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:14px">Complete Colour &amp; Gradient Customizer</h3>
+            <div class="form-grid two-col" id="colorCustomizerGrid"></div>
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <button class="btn btn-primary" onclick="saveColors()">Save Colours</button>
+              <button class="btn btn-outline" onclick="resetDefaultColors()">Reset Pastel Defaults</button>
+            </div>
+          </div>
+
+          <!-- TAB 6: USERS & LOGS -->
+          <div id="tab-users" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:10px">Registered Profiles &amp; Download Activity</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted)">Passwords and secret keys are never exposed. Role enforcement is governed by Supabase Row Level Security.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 7: SUPABASE SETUP -->
+          <div id="tab-supabase" class="admin-tab-content" style="display:none">
+            <h3 style="margin-bottom:10px">Connect Supabase Backend</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px">
+              Paste your Supabase Project URL and public anon key (never paste a service_role key in browser code).
+            </p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Supabase Project URL</label>
+                <input type="url" id="sbUrlInput" class="form-control" placeholder="https://xxxx.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label>Supabase Anon Public Key</label>
+                <input type="text" id="sbAnonKeyInput" class="form-control" placeholder="eyJhbGciOi..." />
+              </div>
+              <div style="display:flex;gap:10px">
+                <button class="btn btn-primary" onclick="saveSupabaseConfig()">Save &amp; Connect</button>
+                <button class="btn btn-outline" onclick="clearSupabaseConfig()">Use Local Preview Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- APP DETAILS MODAL -->
+  <div id="appModal" class="modal-backdrop" onclick="if(event.target===this)closeAppModal()">
+    <div class="modal-card" id="appModalContent"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong id="footerSiteName">Mystery APK Store</strong>
+        <p id="footerCopyText" style="font-size:0.84rem;opacity:0.85;margin-top:4px">© 2026 Mystery APK Store. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <button onclick="navigate('about')">About Us</button>
+        <button onclick="navigate('contact')">Contact</button>
+        <button onclick="navigate('privacy')">Privacy Policy</button>
+        <button onclick="navigate('terms')">Terms</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="bottom-btn active" data-bnav="home" onclick="navigate('home')"><span class="svg-ico" data-ico="home"></span><span>Home</span></button>
+    <button class="bottom-btn" data-bnav="search" onclick="navigate('search')"><span class="svg-ico" data-ico="search"></span><span>Search</span></button>
+    <button class="bottom-btn" data-bnav="categories" onclick="navigate('categories')"><span class="svg-ico" data-ico="grid"></span><span>Categories</span></button>
+    <button class="bottom-btn" data-bnav="all-apps" onclick="navigate('all-apps')"><span class="svg-ico" data-ico="package"></span><span>All Apps</span></button>
+  </nav>
+
+  <script>
+    const CUSTOM_SVGS = {
+      sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+      grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>',
+      fire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 3.5 5 5.6 5 10a5 5 0 1 1-10 0c0-2.4 1.1-4.3 2.5-6-.2 2.2 1.1 3.3 2.5 3.3V2z"/></svg>',
+      trending: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+      thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
+      package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+      download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>',
+      layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>',
+      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+      users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      google: '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.05 6.62 2.05 12s4.37 10 10.05 10c5.17 0 9.47-3.65 9.47-9.66 0-.77-.22-1.24-.22-1.24z"/></svg>'
+    };
+
+    function renderCustomSvgIcons(root = document) {
+      root.querySelectorAll('.svg-ico[data-ico]').forEach((el) => {
+        const key = el.getAttribute('data-ico');
+        if (CUSTOM_SVGS[key]) el.innerHTML = CUSTOM_SVGS[key];
+      });
+    }
+
+    const DEFAULT_SUPABASE_URL = 'https://mgxxrmjgohtmetktaubg.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_Qy5LeqICp-8npKxAl1bUlw_A_7wmo6Y';
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat-gaming', name: 'Gaming Apps', icon: '🎮', image_url: '', color: '#7c3aed', sort_order: 1 },
+      { id: 'cat-tools', name: 'Tools Apps', icon: '🛠️', image_url: '', color: '#0ea5e9', sort_order: 2 },
+      { id: 'cat-premium', name: 'Premium Apps', icon: '💎', image_url: '', color: '#ec4899', sort_order: 3 },
+      { id: 'cat-education', name: 'Education Apps', icon: '📚', image_url: '', color: '#10b981', sort_order: 4 },
+      { id: 'cat-social', name: 'Social Apps', icon: '💬', image_url: '', color: '#f97316', sort_order: 5 },
+      { id: 'cat-productivity', name: 'Productivity Apps', icon: '⚡', image_url: '', color: '#6366f1', sort_order: 6 },
+      { id: 'cat-other', name: 'Other Apps', icon: '📦', image_url: '', color: '#64748b', sort_order: 7 }
+    ];
+
+    const DEFAULT_APPS = [
+      {
+        id: 'app-1',
+        name: 'Shadow Drift Racing',
+        category_id: 'cat-gaming',
+        version: '3.2.0',
+        size: '142 MB',
+        developer: 'Mystery Games Studio',
+        rating: 4.9,
+        downloads: 18420,
+        short_desc: 'High-speed arcade street racing with smooth controls and custom cars.',
+        full_desc: 'Experience neon night circuits, drift challenges, and offline career mode built for smooth Android performance.',
+        icon_url: '',
+        download_url: 'https://example.com/shadow-drift.apk',
+        keywords: 'racing, car, drift, offline, game',
+        status: 'published',
+        is_featured: true,
+        is_popular: true,
+        is_trending: true,
+        is_recommended: true,
+        screenshots: []
+      },
+      {
+        id: 'app-2',
+        name: 'QuickClean File Vault',
+        category_id: 'cat-tools',
+        version: '1.8.4',
+        size: '14 MB',
+        developer: 'Vortex Utilities',
+        rating: 4.7,
+        downloads: 9320,
+        short_desc: 'Clean residual cache, inspect storage, and organize APK packages fast.',
+        full_desc: 'Lightweight storage analyzer and file manager with instant junk detection and zero bloat.',
+        icon_url: '',
+        download_url: 'https://example.com/quickclean.apk',
+        keywords: 'cleaner, storage, files, tools, manager',
+        status: 'published',
+        is_featured: true,
+        is_popular: true,
+        is_trending: false,
+        is_recommended: true,
+        screenshots: []
+      },
+      {
+        id: 'app-3',
+        name: 'NoteFlow Studio Pro',
+        category_id: 'cat-productivity',
+        version: '4.1.2',
+        size: '26 MB',
+        developer: 'CraftLabs',
+        rating: 4.8,
+        downloads: 12150,
+        short_desc: 'Distraction-free notes, task checklists, and instant quick capture.',
+        full_desc: 'Organize ideas with tags, reminders, markdown support, and clean pastel themes.',
+        icon_url: '',
+        download_url: 'https://example.com/noteflow.apk',
+        keywords: 'notes, tasks, todo, productivity, planner',
+        status: 'published',
+        is_featured: false,
+        is_popular: true,
+        is_trending: true,
+        is_recommended: true,
+        screenshots: []
+      }
+    ];
+
+    const DEFAULT_SECTIONS = [
+      { id: 'sec-categories', title: 'App Categories', enabled: true, sort_order: 1 },
+      { id: 'sec-featured', title: 'Featured Applications', enabled: true, sort_order: 2 },
+      { id: 'sec-popular', title: 'Popular Applications', enabled: true, sort_order: 3 },
+      { id: 'sec-trending', title: 'Trending Applications', enabled: true, sort_order: 4 },
+      { id: 'sec-recent', title: 'Recently Uploaded', enabled: true, sort_order: 5 },
+      { id: 'sec-recommended', title: 'Recommended for You', enabled: true, sort_order: 6 }
+    ];
+
+    const DEFAULT_COLORS = {
+      '--primary': '#7c3aed',
+      '--secondary': '#0ea5e9',
+      '--bg-color': '#ffffff',
+      '--text-color': '#1e1b4b',
+      '--footer-bg': '#1e1b4b',
+      '--bg-gradient-1': '#e9d5ff',
+      '--bg-gradient-2': '#bae6fd',
+      '--bg-gradient-3': '#fbcfe8',
+      '--bg-gradient-4': '#bbf7d0',
+      '--bg-gradient-5': '#fed7aa'
+    };
+
+    const DEFAULT_SETTINGS = {
+      site_name: 'Mystery APK Store',
+      tagline: 'Verified Android Marketplace',
+      hero_title: 'Discover Premium Android Apps',
+      hero_subtitle: 'Explore curated Android APKs across gaming, tools, productivity, education, and more with direct download links.',
+      logo_url: '',
+      contact_email: 'support@mysteryapkstore.example',
+      footer_text: '© 2026 Mystery APK Store. All rights reserved.',
+      colors: { ...DEFAULT_COLORS }
+    };
+
+    const STORAGE_KEY = 'mystery_apk_store_state_v1';
+    const SB_CFG_KEY = 'mystery_apk_store_sb_cfg_v1';
+
+    let state = loadState();
+    let supabaseClient = null;
+    let currentUserRole = null;
+    let currentUserEmail = null;
+    let isPreviewAdmin = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES,
+            apps: Array.isArray(parsed.apps) ? parsed.apps : DEFAULT_APPS,
+            sections: Array.isArray(parsed.sections) && parsed.sections.length ? parsed.sections : DEFAULT_SECTIONS,
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}), colors: { ...DEFAULT_COLORS, ...((parsed.settings && parsed.settings.colors) || {}) } },
+            users: Array.isArray(parsed.users) ? parsed.users : [
+              { email: 'owner@mysteryapk.local', role: 'OWNER', is_active: true, created_at: '2026-01-10' }
+            ]
+          };
+        }
+      } catch (e) { console.warn('Local state parse warning:', e); }
+      return {
+        categories: [...DEFAULT_CATEGORIES],
+        apps: [...DEFAULT_APPS],
+        sections: [...DEFAULT_SECTIONS],
+        settings: { ...DEFAULT_SETTINGS, colors: { ...DEFAULT_COLORS } },
+        users: [{ email: 'owner@mysteryapk.local', role: 'OWNER', is_active: true, created_at: '2026-01-10' }]
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { showToast('Storage limit reached in browser.', 'error'); }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function isValidUrl(url) {
+      try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:'; }
+      catch { return false; }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3400);
+    }
+
+    function getCategoryIconContent(cat) {
+      if (cat && cat.image_url && isValidUrl(cat.image_url)) {
+        return `<img src="${escapeHtml(cat.image_url)}" alt="${escapeHtml(cat.name)}" loading="lazy" />`;
+      }
+      return escapeHtml((cat && cat.icon) || '📦');
+    }
+
+    function updatePublicAuthUi(sessionUser) {
+      const chip = document.getElementById('publicUserChip');
+      const emailEl = document.getElementById('publicUserEmail');
+      const gBtn = document.getElementById('googleSignInBtn');
+      const adminBtn = document.getElementById('signInNavBtn');
+      if (sessionUser && !['OWNER', 'ADMIN'].includes(currentUserRole)) {
+        currentUserRole = 'USER';
+        currentUserEmail = sessionUser.email || 'Public User';
+        if (chip) chip.style.display = 'inline-flex';
+        if (emailEl) emailEl.textContent = currentUserEmail;
+        if (gBtn) gBtn.style.display = 'none';
+        if (adminBtn) adminBtn.style.display = 'none';
+      } else {
+        if (chip) chip.style.display = 'none';
+        if (gBtn) gBtn.style.display = 'inline-flex';
+        if (adminBtn) adminBtn.style.display = 'inline-flex';
+      }
+      renderCustomSvgIcons(document.querySelector('.navbar') || document);
+    }
+
+    async function handleGoogleSignIn() {
+      if (!supabaseClient) {
+        showToast('Connect Supabase first to enable Google Sign In.', 'info');
+        return;
+      }
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) showToast(error.message || 'Google sign-in failed', 'error');
+      } catch (err) {
+        showToast(err.message || 'Google sign-in error', 'error');
+      }
+    }
+
+    function getSbConfig() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+        return {
+          url: (parsed.url || DEFAULT_SUPABASE_URL || '').trim(),
+          anonKey: (parsed.anonKey || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+        };
+      } catch {
+        return { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY };
+      }
+    }
+
+    async function initSupabase() {
+      const cfg = getSbConfig();
+      const demoNotice = document.getElementById('demoModeNotice');
+      if (!cfg.url || !cfg.anonKey || !window.supabase) {
+        if (demoNotice) demoNotice.style.display = 'block';
+        return;
+      }
+      if (demoNotice) demoNotice.style.display = 'none';
+      try {
+        supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        await syncFromSupabase();
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.user) {
+          await resolveUserRole(session.user.id);
+          updatePublicAuthUi(session.user);
+        }
+      } catch (err) {
+        console.warn('Supabase init fallback to local data:', err.message);
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!supabaseClient) return;
+      const [catsRes, appsRes, settingsRes, sectionsRes] = await Promise.all([
+        supabaseClient.from('categories').select('*').order('sort_order', { ascending: true }),
+        supabaseClient.from('apps').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('website_settings').select('*').eq('id', 1).maybeSingle(),
+        supabaseClient.from('homepage_sections').select('*').order('sort_order', { ascending: true })
+      ]);
+      if (catsRes.data && catsRes.data.length) state.categories = catsRes.data;
+      if (appsRes.data) state.apps = appsRes.data;
+      if (settingsRes.data) state.settings = { ...DEFAULT_SETTINGS, ...settingsRes.data, colors: { ...DEFAULT_COLORS, ...(settingsRes.data.colors || {}) } };
+      if (sectionsRes.data && sectionsRes.data.length) state.sections = sectionsRes.data;
+      saveState();
+      renderAll();
+    }
+
+    async function resolveUserRole(userId) {
+      if (!supabaseClient || !userId) return null;
+      const { data, error } = await supabaseClient.from('profiles').select('role, is_active').eq('id', userId).maybeSingle();
+      if (error || !data || !data.is_active) { currentUserRole = 'USER'; return 'USER'; }
+      currentUserRole = data.role;
+      return currentUserRole;
+    }
+
+    function navigate(route) {
+      document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active'));
+      if (route === 'admin-dashboard' && !currentUserRole && !isPreviewAdmin) route = 'admin-login';
+      const target = document.getElementById(`view-${route}`);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach((btn) => btn.classList.toggle('active', btn.dataset.route === route));
+      document.querySelectorAll('.bottom-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.bnav === route));
+      if (route === 'all-apps') renderAllApps();
+      if (route === 'categories') renderCategoriesPage();
+      if (route === 'search') runAdvancedSearch();
+      if (route === 'admin-dashboard') renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applySettingsToDom() {
+      const s = state.settings;
+      document.title = `${s.site_name} — ${s.tagline}`;
+      document.getElementById('navSiteName').textContent = s.site_name;
+      document.getElementById('navTagline').textContent = s.tagline;
+      document.getElementById('heroTitle').textContent = s.hero_title;
+      document.getElementById('heroSubtitle').textContent = s.hero_subtitle;
+      document.getElementById('footerSiteName').textContent = s.site_name;
+      document.getElementById('footerCopyText').textContent = s.footer_text;
+      document.getElementById('contactEmailDisplay').textContent = s.contact_email || 'support@mysteryapkstore.example';
+      const logoBox = document.getElementById('navBrandLogo');
+      if (s.logo_url && isValidUrl(s.logo_url)) logoBox.innerHTML = `<img src="${escapeHtml(s.logo_url)}" alt="${escapeHtml(s.site_name)}" loading="lazy" />`;
+      else logoBox.textContent = (s.site_name || 'M').charAt(0).toUpperCase();
+      const colors = s.colors || DEFAULT_COLORS;
+      Object.entries(colors).forEach(([cssVar, val]) => { if (val) document.documentElement.style.setProperty(cssVar, val); });
+    }
+
+    function getCategoryName(catId) {
+      const found = state.categories.find((c) => c.id === catId);
+      return found ? found.name : 'Other Apps';
+    }
+
+    function renderAppCard(app) {
+      const catName = getCategoryName(app.category_id);
+      const iconHtml = app.icon_url && isValidUrl(app.icon_url)
+        ? `<img src="${escapeHtml(app.icon_url)}" alt="${escapeHtml(app.name)}" loading="lazy" />`
+        : CUSTOM_SVGS.package;
+      return `
+        <article class="app-card">
+          <div class="app-card-top" onclick="openAppDetails('${escapeHtml(app.id)}')">
+            <div class="app-icon">${iconHtml}</div>
+            <div style="min-width:0;flex:1">
+              <h4 class="app-title">${escapeHtml(app.name)}</h4>
+              <div class="app-meta">
+                <span class="pill">${escapeHtml(catName)}</span>
+                <span class="pill rating">★ ${escapeHtml(app.rating ?? '4.5')}</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">${escapeHtml(app.short_desc)}</p>
+          <div class="app-card-footer">
+            <span class="app-size-ver">v${escapeHtml(app.version)} • ${escapeHtml(app.size)}</span>
+            <button class="btn btn-primary btn-sm" onclick="triggerDownload('${escapeHtml(app.id)}', event)"><span class="svg-ico" data-ico="download"></span> Download</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const published = state.apps.filter((a) => a.status !== 'draft');
+      const sortedCats = [...state.categories].sort((a, b) => (a.sort_order || 99) - (b.sort_order || 99));
+      document.getElementById('homeCategoriesGrid').innerHTML = sortedCats.map((cat) => `
+        <div class="cat-card" onclick="openCategoryFilter('${escapeHtml(cat.id)}')">
+          <div class="cat-icon" style="background:${escapeHtml(cat.color || '#7c3aed')}">${getCategoryIconContent(cat)}</div>
+          <div class="cat-name">${escapeHtml(cat.name)}</div>
+        </div>
+      `).join('');
+      const sectionMap = {
+        'sec-featured': { grid: 'featuredAppsGrid', list: published.filter((a) => a.is_featured) },
+        'sec-popular': { grid: 'popularAppsGrid', list: published.filter((a) => a.is_popular) },
+        'sec-trending': { grid: 'trendingAppsGrid', list: published.filter((a) => a.is_trending) },
+        'sec-recent': { grid: 'recentAppsGrid', list: published.slice(0, 6) },
+        'sec-recommended': { grid: 'recommendedAppsGrid', list: published.filter((a) => a.is_recommended) }
+      };
+      [...state.sections].sort((a, b) => a.sort_order - b.sort_order).forEach((sec) => {
+        const el = document.getElementById(sec.id);
+        if (!el) return;
+        el.classList.toggle('hidden-section', !sec.enabled);
+        const titleEl = el.querySelector('.section-title');
+        if (titleEl) {
+          const icoSpan = titleEl.querySelector('.svg-ico');
+          titleEl.innerHTML = '';
+          if (icoSpan) titleEl.appendChild(icoSpan);
+          titleEl.appendChild(document.createTextNode(' ' + sec.title));
+        }
+        const mapEntry = sectionMap[sec.id];
+        if (mapEntry) {
+          const items = mapEntry.list.length ? mapEntry.list : published.slice(0, 3);
+          document.getElementById(mapEntry.grid).innerHTML = items.length ? items.map(renderAppCard).join('') : '<p style="color:var(--text-muted)">No applications published yet.</p>';
+        }
+      });
+      renderCustomSvgIcons(document.getElementById('view-home'));
+    }
+
+    function openCategoryFilter(catId) { navigate('categories'); renderCategoriesPage(catId); }
+
+    function renderCategoriesPage(selectedCatId = null) {
+      const sortedCats = [...state.categories].sort((a, b) => (a.sort_order || 99) - (b.sort_order || 99));
+      document.getElementById('allCategoriesGrid').innerHTML = sortedCats.map((cat) => `
+        <div class="cat-card" onclick="renderCategoriesPage('${escapeHtml(cat.id)}')">
+          <div class="cat-icon" style="background:${escapeHtml(cat.color || '#7c3aed')}">${getCategoryIconContent(cat)}</div>
+          <div class="cat-name">${escapeHtml(cat.name)}</div>
+        </div>
+      `).join('');
+      const activeId = selectedCatId || (sortedCats[0] && sortedCats[0].id);
+      const filtered = state.apps.filter((a) => a.status !== 'draft' && (!activeId || a.category_id === activeId));
+      document.getElementById('categoryAppsContainer').innerHTML = `
+        <h3 class="section-title" style="margin-bottom:14px">${escapeHtml(getCategoryName(activeId))} (${filtered.length})</h3>
+        <div class="apps-grid">${filtered.length ? filtered.map(renderAppCard).join('') : '<p style="color:var(--text-muted)">No apps in this category yet.</p>'}</div>
+      `;
+      renderCustomSvgIcons(document.getElementById('view-categories'));
+    }
+
+    function populateCategorySelects() {
+      const optionsHtml = state.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+      document.getElementById('appCategory').innerHTML = optionsHtml;
+      document.getElementById('allAppsCategoryFilter').innerHTML = `<option value="">All Categories</option>` + optionsHtml;
+      document.getElementById('searchCategorySelect').innerHTML = `<option value="">All Categories</option>` + optionsHtml;
+    }
+
+    function renderAllApps() {
+      const catFilter = document.getElementById('allAppsCategoryFilter').value;
+      const list = state.apps.filter((a) => a.status !== 'draft' && (!catFilter || a.category_id === catFilter));
+      document.getElementById('allAppsGrid').innerHTML = list.length ? list.map(renderAppCard).join('') : '<p style="color:var(--text-muted)">No matching applications found.</p>';
+      renderCustomSvgIcons(document.getElementById('view-all-apps'));
+    }
+
+    function handleLiveSearch(val) {
+      document.getElementById('clearSearchBtn').classList.toggle('visible', val.trim().length > 0);
+      if (val.trim().length >= 2) {
+        document.getElementById('searchPageInput').value = val;
+        navigate('search');
+        runAdvancedSearch();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('homeSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.remove('visible');
+    }
+
+    function goToSearchWithQuery() {
+      const q = document.getElementById('homeSearchInput').value;
+      document.getElementById('searchPageInput').value = q;
+      navigate('search');
+      runAdvancedSearch();
+    }
+
+    function runAdvancedSearch() {
+      const q = (document.getElementById('searchPageInput').value || '').trim().toLowerCase();
+      const cat = document.getElementById('searchCategorySelect').value;
+      const sort = document.getElementById('searchSortSelect').value;
+      let results = state.apps.filter((a) => {
+        if (a.status === 'draft') return false;
+        if (cat && a.category_id !== cat) return false;
+        if (!q) return true;
+        const hay = `${a.name} ${a.developer || ''} ${a.short_desc} ${a.keywords || ''} ${getCategoryName(a.category_id)}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (sort === 'downloads') results.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+      else if (sort === 'rating') results.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      else if (sort === 'name') results.sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById('searchResultsGrid').innerHTML = results.length ? results.map(renderAppCard).join('') : '<p style="color:var(--text-muted)">No apps matched your search criteria.</p>';
+      renderCustomSvgIcons(document.getElementById('view-search'));
+    }
+
+    function openAppDetails(appId) {
+      const app = state.apps.find((a) => a.id === appId);
+      if (!app) return;
+      const iconHtml = app.icon_url && isValidUrl(app.icon_url)
+        ? `<img src="${escapeHtml(app.icon_url)}" alt="${escapeHtml(app.name)}" style="width:76px;height:76px;border-radius:18px;object-fit:cover" />`
+        : `<div class="app-icon" style="width:76px;height:76px">${CUSTOM_SVGS.package}</div>`;
+      const shots = Array.isArray(app.screenshots) && app.screenshots.length
+        ? `<div class="screenshots-row">${app.screenshots.filter(isValidUrl).map((s) => `<img src="${escapeHtml(s)}" alt="Screenshot" loading="lazy" />`).join('')}</div>`
+        : '';
+      document.getElementById('appModalContent').innerHTML = `
+        <button class="modal-close" onclick="closeAppModal()">✕</button>
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+          ${iconHtml}
+          <div>
+            <h2 style="font-size:1.35rem;font-weight:800">${escapeHtml(app.name)}</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted)">${escapeHtml(app.developer || 'Independent Developer')} • ${escapeHtml(getCategoryName(app.category_id))}</p>
+            <div class="app-meta" style="margin-top:6px">
+              <span class="pill">v${escapeHtml(app.version)}</span>
+              <span class="pill">${escapeHtml(app.size)}</span>
+              <span class="pill rating">★ ${escapeHtml(app.rating ?? '4.5')}</span>
+            </div>
+          </div>
+        </div>
+        <p style="margin-bottom:14px;color:var(--text-color);white-space:pre-line">${escapeHtml(app.full_desc || app.short_desc)}</p>
+        ${shots}
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px">
+          <button class="btn btn-outline" onclick="closeAppModal()">Close</button>
+          <button class="btn btn-primary" onclick="triggerDownload('${escapeHtml(app.id)}', event)"><span class="svg-ico" data-ico="download"></span> Download APK</button>
+        </div>
+      `;
+      renderCustomSvgIcons(document.getElementById('appModalContent'));
+      document.getElementById('appModal').classList.add('open');
+    }
+
+    function closeAppModal() { document.getElementById('appModal').classList.remove('open'); }
+
+    async function triggerDownload(appId, ev) {
+      if (ev) ev.stopPropagation();
+      const app = state.apps.find((a) => a.id === appId);
+      if (!app) return;
+      if (!app.download_url || !isValidUrl(app.download_url)) { showToast('No valid download URL configured for this app yet.', 'error'); return; }
+      app.downloads = (app.downloads || 0) + 1;
+      saveState();
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('apps').update({ downloads: app.downloads }).eq('id', app.id);
+          await supabaseClient.from('download_logs').insert({ app_id: app.id });
+        } catch (e) { console.warn('Download log skipped:', e.message); }
+      }
+      showToast(`Opening download link for ${app.name}...`, 'success');
+      window.open(app.download_url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!supabaseClient) { showToast('Supabase not connected yet. Use Preview Mode or configure Supabase Setup.', 'info'); return; }
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        const role = await resolveUserRole(data.user.id);
+        if (!role || !['OWNER', 'ADMIN'].includes(role)) {
+          await supabaseClient.auth.signOut();
+          throw new Error('Access denied: OWNER or ADMIN role required.');
+        }
+        isPreviewAdmin = false;
+        showToast(`Welcome back (${role})!`, 'success');
+        navigate('admin-dashboard');
+      } catch (err) { showToast(err.message || 'Login failed', 'error'); }
+      finally { btn.disabled = false; btn.textContent = 'Sign In to Dashboard'; }
+    }
+
+    function enterPreviewAdmin() {
+      isPreviewAdmin = true;
+      currentUserRole = 'OWNER (Preview)';
+      showToast('Opened Admin Dashboard in Preview Mode', 'info');
+      navigate('admin-dashboard');
+    }
+
+    async function handleLogout() {
+      if (supabaseClient) { try { await supabaseClient.auth.signOut(); } catch {} }
+      currentUserRole = null;
+      currentUserEmail = null;
+      isPreviewAdmin = false;
+      updatePublicAuthUi(null);
+      showToast('Logged out', 'info');
+      navigate('home');
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabId));
+      document.querySelectorAll('.admin-tab-content').forEach((c) => { c.style.display = c.id === tabId ? 'block' : 'none'; });
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('adminRoleBadge').textContent = `Role: ${currentUserRole || 'OWNER'}`;
+      populateCategorySelects();
+      renderAdminAppsTable();
+      renderAdminCategoriesTable();
+      renderAdminSectionsEditor();
+      populateWebsiteSettingsForm();
+      renderColorCustomizer();
+      renderUsersTable();
+      const cfg = getSbConfig();
+      document.getElementById('sbUrlInput').value = cfg.url;
+      document.getElementById('sbAnonKeyInput').value = cfg.anonKey;
+    }
+
+    async function uploadFileToBucket(inputEl, bucket, targetInputId) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (!supabaseClient) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById(targetInputId).value = reader.result || '';
+          showToast('Image preview attached locally!', 'success');
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+      const maxBytes = bucket === 'apk-files' ? 250 * 1024 * 1024 : 5 * 1024 * 1024;
+      if (file.size > maxBytes) { showToast('File exceeds allowed size limit.', 'error'); inputEl.value = ''; return; }
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      showToast(`Uploading ${file.name}...`, 'info');
+      const { error } = await supabaseClient.storage.from(bucket).upload(safeName, file, { upsert: false });
+      if (error) { showToast(`Upload failed: ${error.message}`, 'error'); return; }
+      const { data } = supabaseClient.storage.from(bucket).getPublicUrl(safeName);
+      if (data?.publicUrl) {
+        document.getElementById(targetInputId).value = data.publicUrl;
+        showToast('Uploaded & URL filled automatically!', 'success');
+      }
+    }
+
+    async function saveApp(e) {
+      e.preventDefault();
+      const editId = document.getElementById('appEditId').value;
+      const downloadUrl = document.getElementById('appDownloadUrl').value.trim();
+      if (!isValidUrl(downloadUrl)) { showToast('Please enter a valid http/https Download URL.', 'error'); return; }
+      const payload = {
+        name: document.getElementById('appName').value.trim(),
+        category_id: document.getElementById('appCategory').value,
+        version: document.getElementById('appVersion').value.trim(),
+        size: document.getElementById('appSize').value.trim(),
+        developer: document.getElementById('appDeveloper').value.trim(),
+        rating: parseFloat(document.getElementById('appRating').value) || 4.5,
+        icon_url: document.getElementById('appIconUrl').value.trim(),
+        download_url: downloadUrl,
+        short_desc: document.getElementById('appShortDesc').value.trim(),
+        full_desc: document.getElementById('appFullDesc').value.trim(),
+        keywords: document.getElementById('appKeywords').value.trim(),
+        status: document.getElementById('appStatus').value,
+        is_featured: document.getElementById('appFeatured').checked,
+        is_popular: document.getElementById('appPopular').checked,
+        is_trending: document.getElementById('appTrending').checked,
+        is_recommended: document.getElementById('appRecommended').checked
+      };
+      if (supabaseClient && !isPreviewAdmin) {
+        if (editId) {
+          const { error } = await supabaseClient.from('apps').update(payload).eq('id', editId);
+          if (error) return showToast(error.message, 'error');
+        } else {
+          const { error } = await supabaseClient.from('apps').insert(payload);
+          if (error) return showToast(error.message, 'error');
+        }
+        await syncFromSupabase();
+      } else {
+        if (editId) {
+          const idx = state.apps.findIndex((a) => a.id === editId);
+          if (idx > -1) state.apps[idx] = { ...state.apps[idx], ...payload };
+        } else {
+          state.apps.unshift({ id: 'app-' + Date.now(), downloads: 0, screenshots: [], ...payload });
+        }
+        saveState();
+        renderAll();
+      }
+      resetAppForm();
+      renderAdminAppsTable();
+      showToast('Application saved successfully!', 'success');
+    }
+
+    function editApp(id) {
+      const app = state.apps.find((a) => a.id === id);
+      if (!app) return;
+      document.getElementById('appEditId').value = app.id;
+      document.getElementById('appName').value = app.name;
+      document.getElementById('appCategory').value = app.category_id || '';
+      document.getElementById('appVersion').value = app.version;
+      document.getElementById('appSize').value = app.size;
+      document.getElementById('appDeveloper').value = app.developer || '';
+      document.getElementById('appRating').value = app.rating ?? 4.5;
+      document.getElementById('appIconUrl').value = app.icon_url || '';
+      document.getElementById('appDownloadUrl').value = app.download_url || '';
+      document.getElementById('appShortDesc').value = app.short_desc || '';
+      document.getElementById('appFullDesc').value = app.full_desc || '';
+      document.getElementById('appKeywords').value = app.keywords || '';
+      document.getElementById('appStatus').value = app.status || 'published';
+      document.getElementById('appFeatured').checked = !!app.is_featured;
+      document.getElementById('appPopular').checked = !!app.is_popular;
+      document.getElementById('appTrending').checked = !!app.is_trending;
+      document.getElementById('appRecommended').checked = !!app.is_recommended;
+      switchAdminTab('tab-apps');
+    }
+
+    async function deleteApp(id) {
+      if (supabaseClient && !isPreviewAdmin) {
+        const { error } = await supabaseClient.from('apps').delete().eq('id', id);
+        if (error) return showToast(error.message, 'error');
+        await syncFromSupabase();
+      } else {
+        state.apps = state.apps.filter((a) => a.id !== id);
+        saveState();
+        renderAll();
+      }
+      renderAdminAppsTable();
+      showToast('Application deleted.', 'info');
+    }
+
+    function resetAppForm() { document.getElementById('appForm').reset(); document.getElementById('appEditId').value = ''; }
+
+    function renderAdminAppsTable() {
+      document.getElementById('adminAppsTableBody').innerHTML = state.apps.map((a) => `
+        <tr>
+          <td><strong>${escapeHtml(a.name)}</strong></td>
+          <td>${escapeHtml(getCategoryName(a.category_id))}</td>
+          <td>v${escapeHtml(a.version)}</td>
+          <td>${escapeHtml(a.downloads || 0)}</td>
+          <td>${escapeHtml(a.status)}</td>
+          <td style="display:flex;gap:6px">
+            <button class="btn btn-outline btn-sm" onclick="editApp('${escapeHtml(a.id)}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteApp('${escapeHtml(a.id)}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function saveCategory(e) {
+      e.preventDefault();
+      const editId = document.getElementById('catEditId').value;
+      const name = document.getElementById('catName').value.trim();
+      const icon = document.getElementById('catIcon').value.trim() || '📦';
+      const image_url = document.getElementById('catImageUrl').value.trim();
+      const color = document.getElementById('catColor').value;
+      const sort_order = parseInt(document.getElementById('catOrder').value, 10) || 1;
+      const id = editId || ('cat-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4));
+      const catPayload = { id, name, icon, image_url, color, sort_order };
+      if (supabaseClient && !isPreviewAdmin) {
+        const { error } = await supabaseClient.from('categories').upsert(catPayload);
+        if (error) return showToast(error.message, 'error');
+        await syncFromSupabase();
+      } else {
+        if (editId) {
+          const idx = state.categories.findIndex((c) => c.id === editId);
+          if (idx > -1) state.categories[idx] = catPayload;
+        } else {
+          state.categories.push(catPayload);
+        }
+        saveState();
+        renderAll();
+      }
+      resetCategoryForm();
+      renderAdminCategoriesTable();
+      populateCategorySelects();
+      showToast('Category saved!', 'success');
+    }
+
+    function editCategory(id) {
+      const cat = state.categories.find((c) => c.id === id);
+      if (!cat) return;
+      document.getElementById('catEditId').value = cat.id;
+      document.getElementById('catName').value = cat.name;
+      document.getElementById('catIcon').value = cat.icon || '📦';
+      document.getElementById('catImageUrl').value = cat.image_url || '';
+      document.getElementById('catColor').value = cat.color || '#7c3aed';
+      document.getElementById('catOrder').value = cat.sort_order || 1;
+    }
+
+    async function deleteCategory(id) {
+      const fallbackId = state.categories.find((c) => c.id !== id)?.id || null;
+      state.apps.forEach((a) => { if (a.category_id === id) a.category_id = fallbackId; });
+      if (supabaseClient && !isPreviewAdmin) {
+        await supabaseClient.from('apps').update({ category_id: fallbackId }).eq('category_id', id);
+        const { error } = await supabaseClient.from('categories').delete().eq('id', id);
+        if (error) return showToast(error.message, 'error');
+        await syncFromSupabase();
+      } else {
+        state.categories = state.categories.filter((c) => c.id !== id);
+        saveState();
+        renderAll();
+      }
+      renderAdminCategoriesTable();
+      populateCategorySelects();
+      showToast('Category removed safely.', 'info');
+    }
+
+    function resetCategoryForm() { document.getElementById('categoryForm').reset(); document.getElementById('catEditId').value = ''; document.getElementById('catImageUrl').value = ''; }
+
+    function renderAdminCategoriesTable() {
+      const sorted = [...state.categories].sort((a, b) => (a.sort_order || 99) - (b.sort_order || 99));
+      document.getElementById('adminCategoriesTableBody').innerHTML = sorted.map((c) => `
+        <tr>
+          <td>${escapeHtml(c.sort_order)}</td>
+          <td><span style="display:inline-flex;align-items:center;gap:8px">${c.image_url ? `<img src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;border-radius:7px;object-fit:cover" />` : escapeHtml(c.icon)} <strong>${escapeHtml(c.name)}</strong></span></td>
+          <td><span class="pill" style="background:${escapeHtml(c.color)}22;color:${escapeHtml(c.color)}">${escapeHtml(c.color)}</span></td>
+          <td style="display:flex;gap:6px">
+            <button class="btn btn-outline btn-sm" onclick="editCategory('${escapeHtml(c.id)}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCategory('${escapeHtml(c.id)}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdminSectionsEditor() {
+      const sorted = [...state.sections].sort((a, b) => a.sort_order - b.sort_order);
+      document.getElementById('adminSectionsList').innerHTML = sorted.map((sec) => `
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700">
+            <input type="checkbox" class="sec-enabled" data-id="${escapeHtml(sec.id)}" ${sec.enabled ? 'checked' : ''} /> Enabled
+          </label>
+          <input type="text" class="form-control sec-title" data-id="${escapeHtml(sec.id)}" value="${escapeHtml(sec.title)}" style="flex:1;min-width:180px" />
+          <input type="number" class="form-control sec-order" data-id="${escapeHtml(sec.id)}" value="${escapeHtml(sec.sort_order)}" style="width:85px" />
+        </div>
+      `).join('');
+    }
+
+    async function saveHomepageSections() {
+      const updated = state.sections.map((sec) => {
+        const enabled = document.querySelector(`.sec-enabled[data-id="${sec.id}"]`)?.checked ?? sec.enabled;
+        const title = document.querySelector(`.sec-title[data-id="${sec.id}"]`)?.value.trim() || sec.title;
+        const sort_order = parseInt(document.querySelector(`.sec-order[data-id="${sec.id}"]`)?.value, 10) || sec.sort_order;
+        return { ...sec, enabled, title, sort_order };
+      });
+      state.sections = updated;
+      saveState();
+      if (supabaseClient && !isPreviewAdmin) {
+        for (const s of updated) await supabaseClient.from('homepage_sections').upsert(s);
+      }
+      renderHomeSections();
+      showToast('Homepage section layout saved!', 'success');
+    }
+
+    function populateWebsiteSettingsForm() {
+      const s = state.settings;
+      document.getElementById('setSiteName').value = s.site_name || '';
+      document.getElementById('setTagline').value = s.tagline || '';
+      document.getElementById('setHeroTitle').value = s.hero_title || '';
+      document.getElementById('setHeroSubtitle').value = s.hero_subtitle || '';
+      document.getElementById('setLogoUrl').value = s.logo_url || '';
+      document.getElementById('setContactEmail').value = s.contact_email || '';
+      document.getElementById('setFooterText').value = s.footer_text || '';
+    }
+
+    async function saveWebsiteSettings(e) {
+      e.preventDefault();
+      state.settings = {
+        ...state.settings,
+        site_name: document.getElementById('setSiteName').value.trim(),
+        tagline: document.getElementById('setTagline').value.trim(),
+        hero_title: document.getElementById('setHeroTitle').value.trim(),
+        hero_subtitle: document.getElementById('setHeroSubtitle').value.trim(),
+        logo_url: document.getElementById('setLogoUrl').value.trim(),
+        contact_email: document.getElementById('setContactEmail').value.trim(),
+        footer_text: document.getElementById('setFooterText').value.trim()
+      };
+      saveState();
+      applySettingsToDom();
+      if (supabaseClient && !isPreviewAdmin) {
+        const { error } = await supabaseClient.from('website_settings').upsert({ id: 1, ...state.settings });
+        if (error) return showToast(error.message, 'error');
+      }
+      showToast('Website settings saved!', 'success');
+    }
+
+    const COLOR_LABELS = [
+      ['--primary', 'Primary Colour'],
+      ['--secondary', 'Secondary Colour'],
+      ['--bg-color', 'Background Colour'],
+      ['--text-color', 'Text Colour'],
+      ['--footer-bg', 'Footer Colour'],
+      ['--bg-gradient-1', 'Gradient Lavender'],
+      ['--bg-gradient-2', 'Gradient Baby Blue'],
+      ['--bg-gradient-3', 'Gradient Pastel Pink'],
+      ['--bg-gradient-4', 'Gradient Mint Green'],
+      ['--bg-gradient-5', 'Gradient Peach Gold']
+    ];
+
+    function renderColorCustomizer() {
+      const colors = state.settings.colors || DEFAULT_COLORS;
+      document.getElementById('colorCustomizerGrid').innerHTML = COLOR_LABELS.map(([cssVar, label]) => {
+        const val = colors[cssVar] || DEFAULT_COLORS[cssVar];
+        return `
+          <div class="form-group">
+            <label>${escapeHtml(label)}</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="color" value="${escapeHtml(val)}" data-var="${cssVar}" class="color-picker" style="width:52px;height:40px;border:none;background:none" oninput="syncColorHex(this)" />
+              <input type="text" value="${escapeHtml(val)}" data-var="${cssVar}" class="form-control color-hex" oninput="syncColorPicker(this)" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncColorHex(picker) {
+      const hexInput = document.querySelector(`.color-hex[data-var="${picker.dataset.var}"]`);
+      if (hexInput) hexInput.value = picker.value;
+      document.documentElement.style.setProperty(picker.dataset.var, picker.value);
+    }
+
+    function syncColorPicker(hexInput) {
+      const picker = document.querySelector(`.color-picker[data-var="${hexInput.dataset.var}"]`);
+      if (/^#[0-9a-fA-F]{6}$/.test(hexInput.value.trim())) {
+        if (picker) picker.value = hexInput.value.trim();
+        document.documentElement.style.setProperty(hexInput.dataset.var, hexInput.value.trim());
+      }
+    }
+
+    async function saveColors() {
+      const nextColors = {};
+      document.querySelectorAll('.color-hex').forEach((inp) => { nextColors[inp.dataset.var] = inp.value.trim(); });
+      state.settings.colors = nextColors;
+      saveState();
+      applySettingsToDom();
+      if (supabaseClient && !isPreviewAdmin) {
+        const { error } = await supabaseClient.from('website_settings').upsert({ id: 1, colors: nextColors });
+        if (error) return showToast(error.message, 'error');
+      }
+      showToast('Colours & gradients saved!', 'success');
+    }
+
+    function resetDefaultColors() { state.settings.colors = { ...DEFAULT_COLORS }; saveState(); applySettingsToDom(); renderColorCustomizer(); showToast('Reset to pastel defaults.', 'info'); }
+
+    function renderUsersTable() {
+      document.getElementById('adminUsersTableBody').innerHTML = state.users.map((u) => `
+        <tr>
+          <td>${escapeHtml(u.email)}</td>
+          <td><span class="pill">${escapeHtml(u.role)}</span></td>
+          <td>${u.is_active ? 'Active' : 'Inactive'}</td>
+          <td>${escapeHtml(u.created_at || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById('sbUrlInput').value.trim();
+      const anonKey = document.getElementById('sbAnonKeyInput').value.trim();
+      if (!isValidUrl(url) || !anonKey) return showToast('Enter a valid Supabase URL and Anon Key.', 'error');
+      localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url, anonKey }));
+      showToast('Supabase configuration saved! Reloading...', 'success');
+      setTimeout(() => location.reload(), 700);
+    }
+
+    function clearSupabaseConfig() {
+      localStorage.removeItem(SB_CFG_KEY);
+      showToast('Switched to local preview data. Reloading...', 'info');
+      setTimeout(() => location.reload(), 700);
+    }
+
+    function renderAll() { renderCustomSvgIcons(document); applySettingsToDom(); populateCategorySelects(); renderHomeSections(); updatePublicAuthUi(null); }
+
+    document.addEventListener('DOMContentLoaded', () => { renderAll(); initSupabase(); });
+  </script>
+</body>
+</html>
